@@ -24,7 +24,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "cs.DM"]
-  msc2020: ["05D05", "06E30", "60C05", "94C10", "68R05"]
+  msc2020: ["05D05", "06E30", "60C05", "68R05"]
 
 sources:
   - title: >-
