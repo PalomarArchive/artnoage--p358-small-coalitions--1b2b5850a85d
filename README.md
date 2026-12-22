@@ -1,7 +1,7 @@
 # Small coalitions and projections of subsets of the Boolean cube
 
 A Lean 4 formalization of the manuscript *Small coalitions and projections of subsets
-of the Boolean cube* by Vaios Laschos (Zenodo DOI: TODO), prepared for the
+of the Boolean cube* by Vaios Laschos ([doi:10.5281/zenodo.25533716](https://doi.org/10.5281/zenodo.25533716)), prepared for the
 [Palomar registry](https://palomar-registry.org/).
 
 ## What is proved

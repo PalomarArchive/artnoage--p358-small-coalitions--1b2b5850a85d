@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4.
-# Open items are marked "TODO:" and must be resolved before submission.
 version: "v0.4"
 
 project:
@@ -35,8 +34,8 @@ sources:
     relationship: other
     authors:
       - "Vaios Laschos"
-    id: "TODO: Zenodo DOI of the manuscript (deposit pending)"
-    location: "TODO: https://doi.org/<Zenodo DOI>"
+    id: "doi:10.5281/zenodo.25533716"
+    location: "https://doi.org/10.5281/zenodo.25533716"
     note: >-
       The argument, this Lean formalization and the manuscript were produced by AI
       systems (Claude by Anthropic, Codex by OpenAI, Gemini by Google) under the
@@ -66,7 +65,7 @@ sources:
     type: "web collection"
     location: "https://github.com/paatai/bourgain-problems"
     relationship: background
-    note: "The question was brought to the authors' attention by entry P358 of this collection."
+    note: "The question was brought to the author's attention by entry P358 of this collection."
     license: "unknown"
     author_endorsement: "n/a"
   - title: "The influence of variables on Boolean functions"
@@ -80,10 +79,13 @@ sources:
     license: "unknown"
     author_endorsement: "n/a"
 
-# TODO: an earlier copy of the same proof development (Lean v4.33.1, before the port to
-# the module system) was submitted as a pull request to the P358 problem collection;
-# add it here once its URL is confirmed, e.g. with relationship "other".
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/paatai/bourgain-problems/pull/7"
+    relationship: "other"
+    note: >-
+      Earlier copy of the same proof development (Lean v4.33.1, before the port to the
+      module system), submitted to the P358 problem collection; also archived in the
+      Zenodo record above.
 
 status:
   scope: >-
@@ -115,7 +117,7 @@ automation:
         their own computational checks. The port to Lean v4.37.1 and the module system, and this Palomar
         package, were also prepared by an AI agent.
       cost:
-        wall_time: "TODO: approximate elapsed effort"
+        wall_time: "several days of agent sessions (December 2026)"
         spend_usd: "subscription-based"
         hardware: "local machine and API"
       prompting_notes: >-
@@ -196,5 +198,5 @@ alignment:
       note: "Negation of the P358 statement OptimalDensityPolynomialPossibility."
 
 acknowledgements: >-
-  Mathlib and the Lean FRO toolchain. The question was brought to our attention by entry
+  Mathlib and the Lean FRO toolchain. The question was brought to the author's attention by entry
   P358 of Paata Ivanisvili's collection of problems of J. Bourgain.
