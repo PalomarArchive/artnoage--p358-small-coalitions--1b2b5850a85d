@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+# Open items are marked "TODO:" and must be resolved before submission.
+version: "v0.4"
+
+project:
+  name: "Small coalitions and projections of subsets of the Boolean cube"
+  description: >-
+    Let A be a subset of the Boolean cube {0,1}^n of measure at least n^(-C), C an
+    arbitrary constant. On deleting o(n) suitably chosen coordinates, the projection of
+    A has measure 1 - o(1); no monotonicity is assumed. Quantitatively, for fixed
+    0 < alpha, epsilon < 1 and 0 < delta < min(1, log(1/(1-alpha))/100), every set of
+    measure at least exp(-(log n)^(1+delta)) has a projection of measure greater than
+    1 - epsilon after deleting a suitable set of exactly floor(alpha n) coordinates, for
+    all large n. The proof rests on an entropy estimate for the total influence
+    (Proposition 1). As consequences, the formalization answers negatively the question
+    of Bourgain, Kahn and Kalai on page 3 of "Influential coalitions for Boolean functions
+    I" (low-density functions without influential coalitions of n/10 variables) and shows
+    that the polynomial density range suggested after their Question 2.1 is impossible.
+  authors:
+    - "Vaios Laschos"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Vaios Laschos"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05D05", "06E30", "60C05", "94C10", "68R05"]
+
+sources:
+  - title: >-
+      Small coalitions and projections of subsets of the Boolean cube (manuscript in
+      which Theorems 1, 2 and Proposition 1 are first presented)
+    type: original-proof
+    relationship: other
+    authors:
+      - "Vaios Laschos"
+    id: "TODO: Zenodo DOI of the manuscript (deposit pending)"
+    location: "TODO: https://doi.org/<Zenodo DOI>"
+    note: >-
+      The argument, this Lean formalization and the manuscript were produced by AI
+      systems (Claude by Anthropic, Codex by OpenAI, Gemini by Google) under the
+      direction of Vaios Laschos. See automation.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Influential coalitions for Boolean functions I: Constructions"
+    authors:
+      - "Jean Bourgain"
+      - "Jeff Kahn"
+      - "Gil Kalai"
+    id: "arXiv:1409.3033"
+    type: "article"
+    location: "Theory of Computing 20 (2024), No. 4, 1-13. https://theoryofcomputing.org/articles/v020a004/"
+    relationship: background
+    note: >-
+      Poses the two questions answered here: the question on page 3 (low density and
+      coalitions of 0.1 n variables) and Question 2.1 (optimal density). Theorem 1.3 of
+      this paper is the earlier result for coalitions of size (1/2 - gamma) n.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Problems of J. Bourgain, entry P358"
+    contributors:
+      - name: "Paata Ivanisvili"
+        role: "problem collector"
+    id: "https://github.com/paatai/bourgain-problems"
+    type: "web collection"
+    location: "https://github.com/paatai/bourgain-problems"
+    relationship: background
+    note: "The question was brought to the authors' attention by entry P358 of this collection."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The influence of variables on Boolean functions"
+    authors:
+      - "Jeff Kahn"
+      - "Gil Kalai"
+      - "Nathan Linial"
+    type: "article"
+    location: "Proc. 29th IEEE Symposium on Foundations of Computer Science (1988), 68-80"
+    relationship: background
+    license: "unknown"
+    author_endorsement: "n/a"
+
+# TODO: an earlier copy of the same proof development (Lean v4.33.1, before the port to
+# the module system) was submitted as a pull request to the P358 problem collection;
+# add it here once its URL is confirmed, e.g. with relationship "other".
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: Theorem 1 of the manuscript (two forms: a single sequence of coalitions
+    with |S|/n -> 0 and J^+_S -> 1, and a fixed fraction floor(alpha n) with
+    J^+_S > 1 - epsilon), Theorem 2 (density exp(-(log n)^(1+delta)), and its instance
+    alpha = 1/10, delta = 1/2000 with coalitions of exactly n/10 variables), Proposition 1
+    (B >= D log N / 60), the density ceiling for Question 2.1 stated after Theorem 2, and
+    the negations of the two P358 problem statements. Not formalized: the prose
+    martingale derivation of estimate (4.7) at the end of the manuscript; the Lean proof
+    reaches the same conclusion by monotone compression and a formalized total-influence
+    estimate instead. The optimal density in Question 2.1 is not determined.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Codex (OpenAI)"
+        - "Gemini (Google)"
+      framework: "Claude Code, Codex and Gemini coding agents coordinating through a shared channel"
+      tool_setup: >-
+        Autonomous AI coding agents found the mathematical argument, wrote and
+        kernel-checked the Lean 4 proof, and drafted the manuscript, working under the
+        direction of Vaios Laschos. Agents used the Lean toolchain, Lake, Mathlib and
+        their own computational checks. The port to Lean v4.37.1 and the module system, and this Palomar
+        package, were also prepared by an AI agent.
+      cost:
+        wall_time: "TODO: approximate elapsed effort"
+        spend_usd: "subscription-based"
+        hardware: "local machine and API"
+      prompting_notes: >-
+        The human set the problem (entry P358), chose priorities and reviewed progress;
+        the agents proposed, proved, formalized and cross-reviewed the results.
+  spend_usd: "subscription-based"
+  notes: >-
+    The argument, the Lean formalization and the manuscript were produced by AI systems
+    (Claude by Anthropic, Codex by OpenAI, Gemini by Google) under the direction of
+    Vaios Laschos, who is responsible for the submission. No independent human
+    mathematical review has yet taken place.
+
+fidelity:
+  divergences: >-
+    The Boolean cube is Fin n -> Bool rather than {-1,1}^n; probabilities are normalized
+    counts. J^+_S(f) is `P358.force`, the proportion of full ballots that admit a winning
+    completion changing only the votes in S; this equals the measure of the projection,
+    since each outside assignment occurs 2^|S| times. In Proposition 1 the hypothesis
+    J^+_T <= e p is stated as J^+_T / p <= e with p > 0 assumed. For Question 2.1 the
+    formal parameters are the influence cap and the shortfall of the coalition fraction
+    from 1/2: the manuscript's (lambda, alpha) correspond to (alpha, 1/2 - rho) in
+    `density_ceiling`. The P358 statement definitions read "0.1 n" as n / 10 in the
+    natural numbers and add the bound E f <= 1/2 (otherwise the constant function 1 is a
+    trivial example).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were audited by AI agents against the manuscript and against the P358
+    problem statements; the definitions in Challenge.lean are copied verbatim from those
+    statement files. The Lean kernel replay and axiom reports cover every project module.
+    No independent human review has taken place.
+
+alignment:
+  namespace: "SmallCoalitions"
+  statements:
+    - source: "Theorem 1"
+      lean: "SmallCoalitions.theorem_1"
+      module: "Challenge"
+      status: "proved"
+      note: "One sequence of coalitions with |S n|/n -> 0 and J^+ -> 1, for density >= n^(-beta)."
+    - source: "Theorem 1 (fixed fraction)"
+      lean: "SmallCoalitions.theorem_1_fraction"
+      module: "Challenge"
+      status: "proved"
+      note: "Coalitions of exactly floor(alpha n) variables with J^+ > 1 - epsilon, density >= n^(-beta)."
+    - source: "Theorem 2"
+      lean: "SmallCoalitions.theorem_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Same hypotheses on alpha, delta, epsilon as (1.3)-(1.4) of the manuscript."
+    - source: "Theorem 2 with alpha = 1/10, delta = 1/2000"
+      lean: "SmallCoalitions.theorem_2_tenth"
+      module: "Challenge"
+      status: "proved"
+      note: "Coalitions of exactly n / 10 variables."
+    - source: "Proposition 1"
+      lean: "SmallCoalitions.proposition_1"
+      module: "Challenge"
+      status: "proved"
+      note: "B is written as the sum over i of (J^+_{i} - p)/p; constant 1/60 as in (1.8)."
+    - source: "Section 1, answer to the page-3 question of Bourgain, Kahn and Kalai"
+      lean: "SmallCoalitions.not_lowDensityNoInfluentialCoalition"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the P358 statement LowDensityNoInfluentialCoalition."
+    - source: "Section 1, consequence of Theorem 2 for Question 2.1"
+      lean: "SmallCoalitions.density_ceiling"
+      module: "Challenge"
+      status: "proved"
+      note: "Parameters (lambda, alpha) of the manuscript are (alpha, 1/2 - rho) here."
+    - source: "Section 1, the polynomial range in Question 2.1"
+      lean: "SmallCoalitions.not_optimalDensityPolynomialPossibility"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the P358 statement OptimalDensityPolynomialPossibility."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain. The question was brought to our attention by entry
+  P358 of Paata Ivanisvili's collection of problems of J. Bourgain.

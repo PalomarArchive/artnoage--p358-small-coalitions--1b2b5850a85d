@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SmallCoalitions.theorem_1",
+    "SmallCoalitions.theorem_1_fraction",
+    "SmallCoalitions.theorem_2",
+    "SmallCoalitions.theorem_2_tenth",
+    "SmallCoalitions.proposition_1",
+    "SmallCoalitions.not_lowDensityNoInfluentialCoalition",
+    "SmallCoalitions.density_ceiling",
+    "SmallCoalitions.not_optimalDensityPolynomialPossibility"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
